@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, Search, Target, Sparkles, Milestone, Heart, Star } from "lucide-react";
+import { Menu, X, Search, Target, Sparkles, Milestone, Heart, Star, Award, Trophy, TrendingUp, Rocket } from "lucide-react";
 import { members } from "@/lib/members";
 import { CinematicLoader } from "@/components/CinematicLoader";
 import { MemberConstellation } from "@/components/MemberConstellation";
@@ -160,21 +160,85 @@ function Nav({ onPresent }: { onPresent: () => void }) {
 
 function Hero({ onExplore, onPresent }: { onExplore: () => void; onPresent: () => void }) {
   return (
-    <section className="relative overflow-hidden">
-      {/* floating shapes */}
-      <motion.div
-        className="absolute -top-32 -left-32 h-[300px] w-[300px] sm:h-[500px] sm:w-[500px] rounded-full bg-[var(--mint)]/60 blur-3xl"
-        animate={{ y: [0, 30, 0], x: [0, 20, 0] }}
-        transition={{ duration: 12, repeat: Infinity }}
-      />
-      <motion.div
-        className="absolute top-40 -right-40 h-[300px] w-[300px] sm:h-[500px] sm:w-[500px] rounded-full bg-[var(--gold)]/20 blur-3xl"
-        animate={{ y: [0, -30, 0] }}
-        transition={{ duration: 10, repeat: Infinity }}
+    <section className="relative overflow-hidden min-h-[calc(100vh-64px)] sm:min-h-[calc(100vh-80px)] flex items-start justify-center pt-4 sm:pt-6 md:pt-8 lg:pt-10">
+      {/* Subtle dotted background pattern */}
+      <div
+        className="absolute inset-0 z-0 opacity-40 pointer-events-none"
+        style={{
+          backgroundImage: "radial-gradient(var(--color-primary) 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
+        }}
       />
 
-      <div className="relative mx-auto grid min-h-[calc(100vh-64px)] sm:min-h-[calc(100vh-80px)] max-w-7xl place-items-center px-4 py-12 sm:px-6 sm:py-20 text-center">
+      {/* Floating blurred ambient shapes */}
+      <motion.div
+        className="absolute -top-32 -left-32 h-[300px] w-[300px] sm:h-[500px] sm:w-[500px] rounded-full bg-[var(--mint)]/60 blur-3xl z-0"
+        animate={{ y: [0, 30, 0], x: [0, 20, 0] }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="absolute top-40 -right-40 h-[300px] w-[300px] sm:h-[500px] sm:w-[500px] rounded-full bg-[var(--gold)]/20 blur-3xl z-0"
+        animate={{ y: [0, -30, 0], x: [0, -10, 0] }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      {/* Floating Statistic Badges (Desktop/Tablet) */}
+      <div className="absolute inset-0 pointer-events-none z-10 hidden md:block max-w-7xl mx-auto">
+        {/* Left Floating Badge */}
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0, y: [0, -12, 0] }}
+          transition={{
+            x: { duration: 1, ease: "easeOut" },
+            y: { duration: 6, repeat: Infinity, ease: "easeInOut" },
+          }}
+          className="absolute left-6 lg:left-12 top-[35%] glass px-4 py-3 rounded-2xl border border-primary/5 flex items-center gap-3 shadow-md"
+        >
+          <div className="w-8 h-8 rounded-xl bg-gold/10 flex items-center justify-center text-gold">
+            <Target className="w-4 h-4" />
+          </div>
+          <div>
+            <div className="font-display font-bold text-primary text-sm leading-none">40+ Active</div>
+            <div className="font-heading text-[8px] tracking-wider text-primary/50 uppercase mt-1">Social Projects</div>
+          </div>
+        </motion.div>
+
+        {/* Right Floating Badge */}
+        <motion.div
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0, y: [0, 12, 0] }}
+          transition={{
+            x: { duration: 1, ease: "easeOut" },
+            y: { duration: 6, delay: 1, repeat: Infinity, ease: "easeInOut" },
+          }}
+          className="absolute right-6 lg:right-12 top-[55%] glass px-4 py-3 rounded-2xl border border-primary/5 flex items-center gap-3 shadow-md"
+        >
+          <div className="w-8 h-8 rounded-xl bg-mint/40 flex items-center justify-center text-primary">
+            <Heart className="w-4 h-4" />
+          </div>
+          <div>
+            <div className="font-display font-bold text-primary text-sm leading-none">25K+ Volunteer</div>
+            <div className="font-heading text-[8px] tracking-wider text-primary/50 uppercase mt-1">Hours Logged</div>
+          </div>
+        </motion.div>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-12 pt-0 sm:px-6 sm:pb-20 text-center">
         <div>
+          {/* Rotary Brand Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="mb-6"
+          >
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/10 border border-gold/30 backdrop-blur-md text-gold text-[9px] tracking-[0.25em] font-heading font-semibold uppercase shadow-sm shadow-gold/5">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
+              ROTARY INTERNATIONAL
+            </span>
+          </motion.div>
+
+          {/* Logo animation */}
           <motion.div
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -183,6 +247,8 @@ function Hero({ onExplore, onPresent }: { onExplore: () => void; onPresent: () =
           >
             <RotaractLogo className="mx-auto h-20 w-20 sm:h-28 sm:w-28 drop-shadow-2xl" />
           </motion.div>
+
+          {/* Sub-tagline */}
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -191,6 +257,8 @@ function Hero({ onExplore, onPresent }: { onExplore: () => void; onPresent: () =
           >
             SERVICE · FELLOWSHIP · LEADERSHIP
           </motion.p>
+
+          {/* Main Heading */}
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -202,6 +270,8 @@ function Hero({ onExplore, onPresent }: { onExplore: () => void; onPresent: () =
               Member Showcase <span className="shimmer-text">2025</span>
             </span>
           </motion.h1>
+
+          {/* Tagline Paragraph */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -211,6 +281,8 @@ function Hero({ onExplore, onPresent }: { onExplore: () => void; onPresent: () =
             Introducing the visionaries, leaders, professionals and changemakers behind our
             club — a cinematic introduction designed for the stage.
           </motion.p>
+
+          {/* Interactive Action Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -219,15 +291,15 @@ function Hero({ onExplore, onPresent }: { onExplore: () => void; onPresent: () =
           >
             <button
               onClick={onExplore}
-              className="w-full sm:w-auto rounded-full bg-primary px-6 py-3.5 sm:px-8 sm:py-4 font-heading text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] text-primary-foreground shadow-xl shadow-primary/20 hover:scale-[1.03] transition"
+              className="w-full sm:w-auto rounded-full bg-primary px-6 py-3.5 sm:px-8 sm:py-4 font-heading text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] text-primary-foreground shadow-xl shadow-primary/20 hover:scale-[1.03] hover:bg-primary/95 transition duration-300 cursor-pointer"
             >
               EXPLORE MEMBERS
             </button>
             <button
               onClick={onPresent}
-              className="w-full sm:w-auto rounded-full glass px-6 py-3.5 sm:px-8 sm:py-4 font-heading text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] text-primary hover:bg-primary hover:text-primary-foreground transition"
+              className="w-full sm:w-auto rounded-full glass px-6 py-3.5 sm:px-8 sm:py-4 font-heading text-[10px] sm:text-[11px] tracking-[0.2em] sm:tracking-[0.3em] text-primary hover:bg-primary hover:text-primary-foreground transition duration-300 cursor-pointer flex items-center justify-center gap-2"
             >
-              ▶ START PRESENTATION MODE
+              <span>▶</span> START PRESENTATION MODE
             </button>
           </motion.div>
         </div>
@@ -478,35 +550,100 @@ function ClubOverview() {
 
 function Journey() {
   const steps = [
-    { year: "2018", title: "Charter Granted", body: "Twenty founding members took an oath of service." },
-    { year: "2020", title: "Community First", body: "Pivoted to relief operations during the pandemic." },
-    { year: "2022", title: "Regional Recognition", body: "Awarded Best New Club in the district." },
-    { year: "2024", title: "Scaling Impact", body: "Crossed 25,000 volunteer hours and 40 active projects." },
-    { year: "2025", title: "New Stage", body: "A new generation of leaders steps forward — this very showcase." },
+    {
+      year: "2018",
+      title: "Charter Granted",
+      body: "Twenty founding members took an oath of service, launching the Rotaract Club to drive local change.",
+      icon: Award,
+    },
+    {
+      year: "2020",
+      title: "Community First",
+      body: "Pivoted entirely to community relief and emergency supply operations during the global pandemic.",
+      icon: Heart,
+    },
+    {
+      year: "2022",
+      title: "Regional Recognition",
+      body: "Awarded 'Best New Club' in District 3201 for outstanding project impact and membership retention.",
+      icon: Trophy,
+    },
+    {
+      year: "2024",
+      title: "Scaling Impact",
+      body: "Crossed 25,000 combined volunteer hours across 40 active healthcare, education, and civic projects.",
+      icon: TrendingUp,
+    },
+    {
+      year: "2025",
+      title: "New Stage",
+      body: "A new generation of young leaders steps forward, presenting a cinematic showcase of our values.",
+      icon: Rocket,
+    },
   ];
+
   return (
-    <section id="journey" className="relative mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
+    <section id="journey" className="relative mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24">
+      {/* Background glow highlights */}
+      <span className="absolute left-1/3 top-1/4 w-72 h-72 bg-[var(--mint)]/10 rounded-full blur-3xl pointer-events-none" />
+      <span className="absolute right-1/4 bottom-1/4 w-80 h-80 bg-[var(--gold)]/5 rounded-full blur-3xl pointer-events-none" />
+
       <p className="font-heading text-xs tracking-[0.5em] text-gold text-center">TIMELINE</p>
       <h2 className="mt-3 text-center font-display text-3xl sm:text-5xl md:text-6xl font-bold text-primary">
         A Journey of Service
       </h2>
-      <div className="relative mt-10 sm:mt-16 pl-8 sm:pl-12">
-        <div className="absolute left-3 sm:left-4 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[var(--gold)] to-transparent" />
-        {steps.map((s, i) => (
-          <motion.div
-            key={s.year}
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ delay: i * 0.1 }}
-            className="relative mb-10 sm:mb-12"
-          >
-            <span className="absolute -left-[24px] sm:-left-[26px] top-2 h-3 w-3 rounded-full bg-[var(--gold)] ring-4 ring-white" />
-            <div className="font-heading text-xs tracking-[0.4em] text-gold">{s.year}</div>
-            <h3 className="mt-2 font-display text-xl sm:text-3xl text-primary">{s.title}</h3>
-            <p className="mt-2 text-sm sm:text-base text-primary/70">{s.body}</p>
-          </motion.div>
-        ))}
+
+      <div className="relative mt-12 sm:mt-20 pl-10 sm:pl-16">
+        {/* Spine Line */}
+        <div className="absolute left-4 sm:left-[23px] top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-[var(--gold)]/40 to-transparent" />
+
+        {steps.map((s, i) => {
+          const Icon = s.icon;
+          return (
+            <motion.div
+              key={s.year}
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ delay: i * 0.1, duration: 0.6 }}
+              className="relative mb-8 sm:mb-10 group"
+            >
+              {/* Pulsing indicator node */}
+              <span className="absolute left-[-33px] sm:left-[-50px] top-6 flex h-5 w-5 items-center justify-center rounded-full bg-white border border-[var(--gold)]/30 shadow-sm z-10 transition-transform duration-300 group-hover:scale-125 group-hover:border-[var(--gold)]">
+                <span className="h-2 w-2 rounded-full bg-[var(--gold)] group-hover:animate-pulse" />
+              </span>
+
+              {/* Shifting glass card */}
+              <motion.div
+                whileHover={{ x: 8 }}
+                transition={{ duration: 0.2 }}
+                className="glass rounded-3xl p-5 sm:p-6 border border-primary/5 hover:border-[var(--gold)]/20 hover:shadow-lg hover:shadow-primary/5 transition-colors duration-300"
+              >
+                <div className="flex items-start gap-4">
+                  {/* Icon Badge */}
+                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary/5 to-[var(--mint)]/20 border border-primary/5 group-hover:border-[var(--gold)]/30 flex items-center justify-center text-primary group-hover:text-gold transition-colors duration-300 shrink-0">
+                    <Icon className="w-5 h-5 stroke-[1.5]" />
+                  </div>
+
+                  <div>
+                    {/* Year badge */}
+                    <div className="font-heading text-[10px] sm:text-xs tracking-[0.4em] text-gold uppercase font-semibold">
+                      {s.year}
+                    </div>
+                    {/* Title */}
+                    <h3 className="mt-1 font-display text-xl sm:text-2xl text-primary font-bold group-hover:text-gold transition-colors duration-300">
+                      {s.title}
+                    </h3>
+                    {/* Paragraph */}
+                    <p className="mt-2 text-sm sm:text-base text-primary/70 leading-relaxed">
+                      {s.body}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );
