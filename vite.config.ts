@@ -11,5 +11,14 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // Enable static pre-rendering for GitHub Pages deployment
+    prerender: {
+      enabled: true,
+      crawlLinks: true,
+    },
+  },
+  vite: {
+    // Set base path for GitHub Pages repository deployment
+    base: "/Rotaract/",
   },
 });
