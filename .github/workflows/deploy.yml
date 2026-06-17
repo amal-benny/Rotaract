@@ -31,5 +31,5 @@ jobs:
       - name: Deploy to GitHub Pages 🚀
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: .output/public # Vinxi/Nitro output folder containing pre-rendered static files
+          folder: out # Output folder containing pre-rendered static files
           branch: gh-pages # The branch the static files will be deployed to

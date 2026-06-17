@@ -18,7 +18,7 @@ export default defineConfig({
     },
   },
   vite: {
-    // Set base path for GitHub Pages repository deployment
-    base: "/Rotaract/",
+    // Set base path: use subpath for GitHub Pages CI, root path for Vercel/Local dev
+    base: process.env.GITHUB_ACTIONS ? "/Rotaract/" : "/",
   },
 });
